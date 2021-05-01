@@ -9,3 +9,7 @@ DocTs is a minimal framework built to support a simple and only slightly opinion
 `npm i --save @mwinberry/doc-ts`
 
 ---
+
+### Example application @ https://github.com/mwinb/DocTS/tree/main/example
+
+#### Created By Michael Winberry
