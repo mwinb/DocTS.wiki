@@ -2,7 +2,7 @@
 
 ## DocApp
 
-The DocApp class is responsible for binding all routes, methods, and middleware to an express application. It is recommended that any DocApp classes (many can be initialized for version control purposes) be instantiated at entry point of the application. For
+The DocApp class is responsible for binding all routes, methods, and middleware to an express application.
 
 ### Parameters:
 
@@ -12,11 +12,13 @@ The DocApp class is responsible for binding all routes, methods, and middleware 
     - This provides a simple html page @GET/path that lists all routes as links and their respective methods.
   - `middleware: Middleware[]` (optional)
     - Sets the path middleware.
+  - `logger: LoggerFn` (optional, default: console.log)
+    - Allows user to redirect with a custom logger function.
+    - `type LoggerFn = (message: any, ...additionalParams: any[]) => void | Promise<void>`
   - `controllers: Controller[]` (required)
     - any class with the Controller Decorator.
-    - Throws error with information about the class if a non-controller decorated classes are passed
+    - Throws error with information about the class if a undecorated class is passed
   - `expressApplication: Express.Application` (required)
-  - `router: Express.Router` (required)
 
 ### Example:
 
@@ -27,10 +29,9 @@ const expressApp = express();
 const appV1 = new DocApp({
   path: '/v1',
   showApi: true,
-  middleware: [pathMiddleware],
+  middleware: [pathMiddleware, express.json()],
   controllers: [new SatelliteController()],
-  expressApplication: expressApp,
-  router: express.Router()
+  expressApplication: expressApp
 });
 
 expressApp.listen(port, () => {
@@ -43,7 +44,7 @@ expressApp.listen(port, () => {
 
 ## HttpError
 
-Extends the Error class and is caught with the HttpErrorHandler decorator or by default in Route decorated async functions. HttpErrorHandler can be disabled by setting the applyHttpError parameter in Route to false.
+Extends the Error class and is caught with the HttpError handler decorator or by default in Route decorated async functions. HttpError handler can be disabled by setting the `handleErrors` parameter in `RouteParams` to `false`.
 
 ### Parameters:
 
