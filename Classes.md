@@ -1,5 +1,3 @@
-# Classes
-
 ## DocApp
 
 The DocApp class is responsible for binding all routes, methods, and middleware to an express application.
